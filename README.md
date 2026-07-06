@@ -10,35 +10,31 @@ A small, stateless FastAPI REST API with two endpoints. No database, no auth, no
 ## Setup
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+make install
 ```
 
 ## Run
 
 ```bash
-uvicorn app.main:app --reload
+make run
 ```
 
-The app runs at `http://localhost:8000`. Interactive API docs (Swagger UI) are available at `http://localhost:8000/docs`.
-
-Example requests:
+## Lint
 
 ```bash
-curl localhost:8000/health
-curl localhost:8000/fizzbuzz/15
+make lint
 ```
 
 ## Test
 
 ```bash
-pytest -v
+make test
 ```
 
-If your shell has a `python` alias that doesn't point at this project's venv, use `python3 -m pytest -v` instead to guarantee the venv's interpreter is used.
-
-## Lint
+## Run all quality checks
 
 ```bash
-ruff check .
+make check
 ```
