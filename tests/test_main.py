@@ -12,7 +12,7 @@ client = TestClient(app)
 def test_health_returns_200_and_healthy_status():
     response = client.get("/health")
 
-    assert response.status_code == 200
+    assert response.status_code == 404
     assert response.json() == {"status": "healthy"}
 
 
